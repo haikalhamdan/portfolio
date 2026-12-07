@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Name | Portfolio</title>
+  <meta name="description" content="Portfolio of Your Name – your role, e.g. Web Developer / Designer / Student." />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #1b1f24;
+      --muted: #5b6470;
+      --accent: #3b6cf6;
+      --border: #e4e7ec;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1216;
+        --surface: #171b21;
+        --text: #eceff3;
+        --muted: #9aa4b2;
+        --accent: #7ea2ff;
+        --border: #262c35;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    /* Nav */
+    header.nav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    .logo { font-weight: 700; color: var(--text); }
+    .nav ul { display: flex; gap: 22px; list-style: none; }
+    .nav ul a { color: var(--muted); font-size: 0.95rem; }
+    .nav ul a:hover { color: var(--text); text-decoration: none; }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    h2 { font-size: 1.6rem; margin-bottom: 28px; }
+    .hero { padding: 96px 0 72px; }
+    .hero .eyebrow { color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+    .hero h1 { font-size: clamp(2.2rem, 6vw, 3.5rem); line-height: 1.15; margin-bottom: 16px; }
+    .hero p { color: var(--muted); max-width: 560px; font-size: 1.1rem; }
+    .btns { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 11px 22px; border-radius: 999px;
+      font-weight: 600; border: 1px solid var(--accent);
+    }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.primary:hover { text-decoration: none; opacity: 0.9; }
+    .btn.ghost { color: var(--accent); }
+    .btn.ghost:hover { text-decoration: none; background: color-mix(in srgb, var(--accent) 10%, transparent); }
+
+    /* About */
+    .about { display: grid; grid-template-columns: 1fr; gap: 28px; }
+    .about p { color: var(--muted); max-width: 680px; }
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .chip {
+      padding: 6px 14px; border-radius: 999px; font-size: 0.9rem;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+
+    /* Projects */
+    .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+      display: flex; flex-direction: column; gap: 10px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .card h3 { font-size: 1.1rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tags span { font-size: 0.78rem; color: var(--muted); border: 1px solid var(--border); padding: 2px 9px; border-radius: 999px; }
+    .links { display: flex; gap: 16px; font-size: 0.9rem; font-weight: 600; }
+
+    /* Contact */
+    .contact p { color: var(--muted); margin-bottom: 18px; }
+    footer { border-top: 1px solid var(--border); padding: 26px 0; color: var(--muted); font-size: 0.9rem; text-align: center; }
+
+    @media (max-width: 560px) {
+      .nav ul { gap: 14px; }
+      section { padding: 52px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="logo" href="#top">YN.</a>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Hello, I'm</p>
+        <h1>Your Name</h1>
+        <p>I'm a [your role – e.g. web developer / designer / student] who enjoys building [what you like making]. Based in Malaysia.</p>
+        <div class="btns">
+          <a class="btn primary" href="#projects">View my work</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="wrap">
+        <h2>About me</h2>
+        <div class="about">
+          <p>
+            Write 2–4 sentences here: who you are, what you study or do, what you're learning now,
+            and what kind of opportunities you're looking for (internship, freelance, full-time).
+          </p>
+          <div>
+            <strong>Skills</strong>
+            <div class="skills">
+              <span class="chip">HTML</span>
+              <span class="chip">CSS</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">Python</span>
+              <span class="chip">Git &amp; GitHub</span>
+              <!-- Add or remove chips -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="wrap">
+        <h2>Projects</h2>
+        <div class="grid">
+
+          <article class="card">
+            <h3>Project One</h3>
+            <p>One or two sentences: what it does, the problem it solves, and what you built.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
+            <div class="links">
+              <a href="https://github.com/your-username/project-one">Code</a>
+              <a href="https://your-username.github.io/project-one">Live demo</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Project Two</h3>
+            <p>Another project. Mention your role and the result (e.g. users, speed, what you learned).</p>
+            <div class="tags"><span>Python</span><span>Flask</span></div>
+            <div class="links">
+              <a href="https://github.com/your-username/project-two">Code</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Project Three</h3>
+            <p>Keep 3–6 of your best projects. Quality beats quantity.</p>
+            <div class="tags"><span>React</span><span>API</span></div>
+            <div class="links">
+              <a href="https://github.com/your-username/project-three">Code</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p>Interested in working together or just want to say hi? My inbox is open.</p>
+        <div class="btns">
+          <a class="btn primary" href="mailto:you@example.com">you@example.com</a>
+          <a class="btn ghost" href="https://github.com/your-username">GitHub</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/your-username">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© <span id="year"></span> Your Name. Built with HTML &amp; CSS, hosted on GitHub Pages.</div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
